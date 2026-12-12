@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d1c">
+  <title>NOOB PANEL // Birthday Special</title>
+  <style>
+    :root {
+      --bg: #080b18;
+      --panel: #101a30;
+      --panel2: #0b1325;
+      --cyan: #57eaff;
+      --violet: #a78bfa;
+      --pink: #ffd166;
+      --gold: #ffd166;
+      --lime: #c9ff62;
+      --red: #ff536d;
+      --muted: #a3b3cc;
+      --line: #2b4162
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #f5f7ff;
+      font-family: Inter, ui-monospace, Consolas, monospace;
+      background: radial-gradient(ellipse at 12% 12%, #18375b 0, transparent 34%), radial-gradient(ellipse at 88% 80%, #35194d 0, transparent 32%), radial-gradient(ellipse at 50% 50%, #11152c 0, transparent 60%), var(--bg);
+      overflow-x: hidden
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, #fff04 4px);
+      opacity: .22
+    }
+
+    #stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #8beeff;
+      border-radius: 50%;
+      opacity: .7;
+      animation: twinkle 2s infinite alternate
+    }
+
+    @keyframes twinkle {
+      to {
+        opacity: .12;
+        transform: scale(2)
+      }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(960px, 94vw);
+      margin: 4vh auto 35px
+    }
+
+    .window {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #466b99;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #101b31f5, #0a1223f5);
+      box-shadow: 0 0 65px #43dfff25, 0 26px 90px #000a;
+      animation: enter .55s ease
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .bar {
+      height: 46px;
+      background: linear-gradient(90deg, #1b3152, #211b43, #17263f);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      padding: 0 15px;
+      gap: 8px
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      box-shadow: 0 0 12px currentColor
+    }
+
+    .dot:nth-child(1) {
+      background: #ff647c;
+      color: #ff647c
+    }
+
+    .dot:nth-child(2) {
+      background: #ffd166;
+      color: #ffd166
+    }
+
+    .dot:nth-child(3) {
+      background: #9bff74;
+      color: #9bff74
+    }
+
+    .barname {
+      margin-left: 10px;
+      color: #a8bddb;
+      font-size: 10px;
+      letter-spacing: 2px
+    }
+
+    .live {
+      margin-left: auto;
+      color: var(--lime);
+      font-size: 10px;
+      letter-spacing: 1px
+    }
+
+    .live:before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      margin-right: 7px;
+      box-shadow: 0 0 9px var(--lime);
+      animation: pulse 1s infinite
+    }
+
+    @keyframes pulse {
+      50% {
+        opacity: .25
+      }
+    }
+
+    .content {
+      padding: clamp(22px, 5vw, 54px);
+      min-height: 570px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative
+    }
+
+    .kicker {
+      color: var(--lime);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase
+    }
+
+    .title {
+      font-size: clamp(34px, 7vw, 66px);
+      line-height: 1.02;
+      margin: 17px 0;
+      color: #fff;
+      text-shadow: 0 0 24px #57eaff65, 3px 3px 0 #7c4dff40
+    }
+
+    .title .accent {
+      color: var(--cyan)
+    }
+
+    .sub {
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 660px;
+      font-size: 14px
+    }
+
+    .small {
+      font-size: 11px;
+      color: #8194b2;
+      line-height: 1.7
+    }
+
+    .btn {
+      border: 1px solid var(--cyan);
+      background: linear-gradient(135deg, #123149, #172344);
+      color: #b9f6ff;
+      padding: 14px 20px;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .18s;
+      box-shadow: 0 0 18px #35dfff20;
+      position: relative;
+      overflow: hidden
+    }
+
+    .btn:after {
+      content: "";
+      position: absolute;
+      inset: -50% auto -50% -35%;
+      width: 25%;
+      background: #ffffff24;
+      transform: rotate(20deg);
+      transition: .4s
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 28px #35dfff55
+    }
+
+    .btn:hover:after {
+      left: 120%
+    }
+
+    .btn.pink {
+      border-color: var(--pink);
+      color: #ffe7a2;
+      background: linear-gradient(135deg, #382c18, #28213a)
+    }
+
+    .btn.gold {
+      border-color: var(--gold);
+      color: #ffe7a2;
+      background: linear-gradient(135deg, #382c18, #28213a)
+    }
+
+    .btn.ghost {
+      border-color: #4b5878;
+      color: #a9b9d5;
+      background: #131a2c
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 23px
+    }
+
+    input {
+      width: min(420px, 100%);
+      padding: 16px 18px;
+      margin: 22px 0 8px;
+      border-radius: 9px;
+      border: 1px solid #466a91;
+      background: #080f20;
+      color: white;
+      font: inherit;
+      text-align: center;
+      letter-spacing: 3px;
+      outline: none
+    }
+
+    input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px #57eaff18
+    }
+
+    .error {
+      min-height: 22px;
+      color: #ff829b;
+      font-size: 11px
+    }
+
+    .panel {
+      width: min(690px, 100%);
+      border: 1px solid #30476a;
+      background: linear-gradient(145deg, #101d34, #0a1223);
+      border-radius: 14px;
+      padding: clamp(18px, 4vw, 30px);
+      box-shadow: inset 0 0 28px #8a78ff08, 0 15px 35px #0004;
+      margin-top: 18px
+    }
+
+    .memory {
+      font-size: clamp(21px, 4vw, 34px);
+      line-height: 1.5;
+      max-width: 760px;
+      margin: 24px auto
+    }
+
+    .memory strong {
+      color: var(--gold)
+    }
+
+    .progress {
+      display: flex;
+      gap: 6px;
+      width: min(500px, 100%);
+      margin: 18px auto
+    }
+
+    .progress i {
+      height: 5px;
+      flex: 1;
+      background: #2b3b56;
+      border-radius: 8px
+    }
+
+    .progress i.on {
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      box-shadow: 0 0 12px var(--cyan)
+    }
+
+    .meme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      margin: 22px 0
+    }
+
+    .meme-card {
+      position: relative;
+      border: 1px solid #45557b;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #141a2d;
+      min-height: 190px;
+      box-shadow: 0 10px 30px #0005;
+      transform: rotate(var(--tilt));
+      transition: .25s
+    }
+
+    .meme-card:hover {
+      transform: rotate(0) translateY(-5px) scale(1.03);
+      z-index: 2
+    }
+
+    .meme-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #283b60, #45264b)
+    }
+
+    .meme-card .fallback {
+      display: none;
+      height: 150px;
+      place-items: center;
+      font-size: 75px;
+      background: linear-gradient(135deg, #27385c, #44284e)
+    }
+
+    .meme-card .caption {
+      padding: 10px 8px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #ffe8a8;
+      line-height: 1.4
+    }
+
+    .cat-label {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #090d1cce;
+      padding: 5px 8px;
+      border-radius: 20px;
+      font-size: 9px;
+      color: var(--lime);
+      letter-spacing: 1px
+    }
+
+    .gamebox {
+      width: min(700px, 100%);
+      border: 1px solid #3b5077;
+      background: linear-gradient(145deg, #101b31, #0a1223);
+      border-radius: 15px;
+      padding: clamp(18px, 4vw, 30px);
+      margin-top: 18px;
+      text-align: left;
+      box-shadow: 0 15px 40px #0005
+    }
+
+    .gamehead {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--lime);
+      font-size: 10px;
+      letter-spacing: 1.5px
+    }
+
+    .gamebox h2 {
+      font-size: clamp(23px, 4vw, 34px);
+      margin: 18px 0 8px
+    }
+
+    .gamebox p {
+      color: #adbbd2;
+      line-height: 1.7;
+      font-size: 13px
+    }
+
+    .choices {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px
+    }
+
+    .choices .btn {
+      flex: 1;
+      min-width: 145px
+    }
+
+    .meter {
+      height: 9px;
+      border-radius: 10px;
+      background: #26344e;
+      overflow: hidden;
+      margin: 14px 0
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--gold));
+      transition: width .12s
+    }
+
+    .game-result {
+      font-size: clamp(19px, 4vw, 27px);
+      line-height: 1.5;
+      color: #ffe3a2;
+      margin: 20px 0
+    }
+
+    .video-wrap {
+      width: min(350px, 85vw);
+      margin: 20px auto;
+      padding: 10px;
+      border: 1px solid #6474a6;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #1c2b4b, #15132f);
+      box-shadow: 0 0 45px #9d75ff32
+    }
+
+    .video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 62vh;
+      aspect-ratio: 9/16;
+      object-fit: contain;
+      background: #03050a;
+      border-radius: 10px
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid #52678f;
+      color: #b9c9e8;
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      margin: 5px
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #657794;
+      font-size: 9px;
+      letter-spacing: 2px;
+      padding: 0 15px 25px
+    }
+
+    .float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 25;
+      font-size: 22px;
+      animation: floatup 2.6s ease-out forwards
+    }
+
+    @keyframes floatup {
+      to {
+        transform: translateY(-170px) rotate(35deg) scale(.4);
+        opacity: 0
+      }
+    }
+
+    .shake {
+      animation: shake .35s linear
+    }
+
+    @keyframes shake {
+      20% {
+        transform: translateX(-7px)
+      }
+
+      40% {
+        transform: translateX(7px)
+      }
+
+      60% {
+        transform: translateX(-4px)
+      }
+
+      80% {
+        transform: translateX(4px)
+      }
+    }
+
+    @media(max-width:600px) {
+      .meme-grid {
+        grid-template-columns: 1fr
+      }
+
+      .meme-card {
+        min-height: 160px;
+        display: grid;
+        grid-template-columns: 42% 1fr;
+        transform: none
+      }
+
+      .meme-card img,
+      .meme-card .fallback {
+        height: 100%;
+        min-height: 150px
+      }
+
+      .content {
+        min-height: 570px
+      }
+  </style>
+</head>
+
+<body>
+  <div id="stars"></div>
+  <main>
+    <div class="window" id="window">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="barname">NOOB_PANEL.exe //
+          BIRTHDAY SPECIAL</span><span class="live">SYSTEM ONLINE</span></div>
+      <section class="content" id="screen"></section>
+    </div>
+  </main>
+  <footer>CONFIDENTIAL FAMILY ARCHIVE // SCREENSHOTS WILL BE USED AS BLACKMAIL</footer>
+
+  <script>
+    const $ = id => document.getElementById(id), screen = $('screen');
+    const catLines = [
+      "Even this cat knows you're the noob. 😭",
+      "Cat.exe has more brain cells than you.",
+      "POV: the cat heard your game score.",
+      "Bro got roasted by a website AND a cat.",
+      "Breaking news: local noob still has no clue.",
+      "That face when you realise the password was aloo khaogai."
+    ];
+    const memories = [
+      `Hey gooner, remember the day when I got my laptop for the first time there? 💀💀ahem ahem out of words`,
+      `Remember when chewing gum got stuck that day? 😭 Childhood memories are permanent evidence. Don't even try to deny it.`,
+      `You were the one who taught me gaaliyan. 💀 And then you acted all innocent like you had no involvement. Wah, ustad.`,
+      `Raat koo hum ehm ehm mze... 🤣🤣🤣🤣 Some memories don't need explanation. Case closed.`,
+      `EPIC BISTAR MAI MOUT 🤣🤣🤣🤣 Bro, that incident deserves its own documentary. Still not over it.`,
+      `Aloo khaogai? 🥔 The most serious question ever asked by the most unserious person.`
+    ];
+    let mem = 0, game = 0, catTimer = null, roundTimer = null, reflexStart = 0, reflexTimeout = null, seq = [], seqInput = [], seqStep = 0, whackScore = 0, whackTime = 0, whackTimer = null;
+    function render(x) { screen.innerHTML = x; window.scrollTo({ top: 0, behavior: 'smooth' }) }
+    function burst(n = 26) { const em = ['🎉', '✨', '💀', '🐈', '🥔', '⭐', '🤣']; for (let i = 0; i < n; i++) { let e = document.createElement('span'); e.className = 'float'; e.textContent = em[Math.random() * em.length | 0]; e.style.left = Math.random() * 100 + 'vw'; e.style.bottom = '-20px'; e.style.animationDelay = Math.random() * .7 + 's'; document.body.append(e); setTimeout(() => e.remove(), 3500) } }
+    function catPopup() {
+      let old = $('memePopup'); if (old) old.remove();
+      let card = document.createElement('div'); card.id = 'memePopup';
+      card.style.cssText = 'position:fixed;z-index:60;right:16px;bottom:16px;width:min(300px,88vw);padding:14px;border:1px solid #ffd166;border-radius:14px;background:#101a30;box-shadow:0 18px 55px #000b;text-align:center;animation:pop .25s ease';
+      card.innerHTML = '<div style="font-size:10px;letter-spacing:2px;color:#ffd166">GRUMPY CAT ENERGY</div><div style="font-size:64px;line-height:1.3">😾</div><div style="font-size:13px;font-weight:900;color:#fff">I HAD LOW EXPECTATIONS.</div><div style="font-size:12px;color:#ffd166;margin-top:5px">AND SOMEHOW YOU STILL DISAPPOINTED ME.</div><button class="btn ghost" style="margin-top:12px;padding:8px 12px" onclick="this.parentElement.remove()">CLOSE MEME ✕</button>';
+      document.body.append(card); setTimeout(() => card.remove(), 5200);
+    }
+    function startEffects() { for (let i = 0; i < 55; i++) { let s = document.createElement('i'); s.className = 'star'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * 2 + 's'; $('stars').append(s) } }
+    function password() { render(`<div class="kicker">TOP SECRET // SECURITY GATE 01</div><h1 class="title">HALT, <span class="accent">NOOB.</span></h1><p class="sub">This birthday archive is locked. Only the chosen one may enter. You know the password. Probably. Maybe.</p><div class="panel"><div class="badge">ACCESS LEVEL: QUESTIONABLE</div><input id="pass" type="password" placeholder="ENTER PASSWORD" autocomplete="off"><div class="error" id="err"></div><button class="btn gold" onclick="checkPass()">UNLOCK THE CHAOS 🔓</button><p class="small">Hint: 4 letters. Don't embarrass yourself before you even get in.</p></div>`); $('pass').addEventListener('keydown', e => { if (e.key === 'Enter') checkPass() }) }
+    function checkPass() { if ($('pass').value.trim().toLowerCase() === 'aloo khalo') { burst(18); intro() } else { $('err').textContent = 'ACCESS DENIED. Even the password is disappointed in you.'; $('window').classList.add('shake'); setTimeout(() => $('window').classList.remove('shake'), 400) } }
+    function intro() { render(`<div class="kicker">ACCESS GRANTED // USER: CERTIFIED GOONER</div><h1 class="title">OH NO.<br><span class="accent">IT'S YOU.</span></h1><p class="sub">Welcome to your birthday roast archive. Your crimes against common sense have been documented. Your dignity may not survive this session.</p><div class="row"><button class="btn" onclick="birthday()">I'M READY (I'M NOT) →</button><button class="btn ghost" onclick="catPopup()">SUMMON ONE CAT MEME 😾</button></div><p class="small">WARNING: contains childhood memories, questionable decisions and an unreasonable amount of potatoes.</p>`) }
+    function birthday() { burst(40); render(`<div class="kicker">SPECIAL ALERT // IT'S YOUR DAY</div><div style="font-size:60px;filter:drop-shadow(0 0 18px #ffd166)">🎂</div><h1 class="title">HAPPY BIRTHDAY,<br><span class="accent">GOONER.</span></h1><p class="sub">Another year older. Still waiting for the software update that installs common sense.</p><div class="row"><button class="btn gold" onclick="showMemory(0)">OPEN THE MEMORY VAULT 📂</button></div><p class="small">6 classified memories recovered. You have the right to remain embarrassed.</p>`) }
+    function showMemory(i) { mem = i; let bars = memories.map((_, n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join(''); render(`<div class="kicker">MEMORY VAULT // FILE ${String(i + 1).padStart(2, '0')} OF 06</div><div class="progress">${bars}</div><div class="memory">${memories[i]}</div><div class="panel"><p class="sub">📁 Evidence status: permanently saved. Denial will not help your case.</p><span class="badge">ARCHIVE TAG: CHILDHOOD CHAOS</span></div><div class="row"><button class="btn" onclick="${i < memories.length - 1 ? `showMemory(${i + 1})` : 'catIntermission()'}">${i < memories.length - 1 ? 'NEXT MEMORY →' : 'VIEW CAT MEME EVIDENCE 🐈'}</button><button class="btn ghost" onclick="catPopup()">CALL ONE CAT MEME</button></div>`) }
+    function catIntermission() {
+      render(`<div class="kicker">INTERNET EVIDENCE // CAT MEME ARCHIVE</div><h1 class="title">THE MEMES HAVE<br><span class="accent">SPOKEN.</span></h1><p class="sub">Three classic internet-cat reactions. Limited appearances. No random cats hiding in every section.</p><div class="meme-grid">
+<div class="meme-card" style="--tilt:-2deg"><div style="height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#293b5d,#101827);font-size:76px">😾</div><div class="caption">GRUMPY CAT: “I HAD FUN ONCE. IT WAS AWFUL.”</div></div>
+<div class="meme-card" style="--tilt:2deg"><div style="height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#3b315b,#101827);font-size:76px">⌨️🐈</div><div class="caption">KEYBOARD CAT: WHEN THE GROUP CHAT NEEDS A RESPONSE.</div></div>
+<div class="meme-card" style="--tilt:-1deg"><div style="height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#344a52,#101827);font-size:76px">😹</div><div class="caption">LOAF CAT: WATCHING YOU EXPLAIN THAT “IT WASN’T MY FAULT”.</div></div>
+</div><button class="btn gold" onclick="gamesIntro()">START THE ROAST GAMES 🎮</button>`); burst(15)
+    }
+    function gamesIntro() { game = 0; render(`<div class="kicker">ARCADE MODE // NO MERCY</div><h1 class="title">5 GAMES.<br><span class="accent">0 CHANCE.</span></h1><p class="sub">These are actual mini-games. Play properly. Every result comes with a personalised level of disrespect.</p><div class="panel"><div class="badge">ROUND 1 — 5</div><p>Reflexes, memory, accuracy and one final test of your questionable brain.</p><button class="btn gold" onclick="startGame(0)">ENTER THE ROASTCADE →</button></div>`) }
+    function gameHeader(n, name) { return `<div class="gamehead"><span>ROASTCADE // ROUND 0${n + 1} OF 05</span><span>PLAYER: NOOB</span></div><h2>${name}</h2>` }
+    function startGame(n) { game = n; if (n === 0) reflexGame(); if (n === 1) memoryGame(); if (n === 2) whackGame(); if (n === 3) typingGame(); if (n === 4) quizGame() }
+    function result(title, desc, next) { render(`<div class="kicker">ROUND COMPLETE // PERFORMANCE REVIEW</div><h1 class="title">${title}</h1><div class="game-result">${desc}</div><p class="sub">This result has been added to your permanent record. No appeals.</p><button class="btn gold" onclick="${next < 5 ? `startGame(${next})` : 'videoGate()'}">${next < 5 ? 'NEXT GAME →' : 'GO TO FINAL UNLOCK 🔓'}</button>`); burst(14) }
+    function reflexGame() { render(`<div class="kicker">SKILL TEST 01 // REACTION TIME</div><div class="gamebox">${gameHeader(0, 'DON’T BLINK, NOOB.')}<p>Press START. Wait for the panel to turn green, then click it as fast as possible. Clicking too early = skill issue.</p><button id="react" class="btn pink" onclick="reactClick()">START REACTION TEST</button><p class="small" id="reactMsg">Your reflexes are about to be publicly evaluated.</p></div>`) }
+    function reactClick() { let b = $('react'), m = $('reactMsg'); if (b.dataset.mode === 'wait') { clearTimeout(reflexTimeout); b.dataset.mode = 'ready'; b.textContent = 'CLICK NOW!'; b.style.background = 'linear-gradient(135deg,#23451b,#315b22)'; b.style.borderColor = '#c9ff62'; reflexStart = performance.now(); return } if (b.dataset.mode === 'ready') { let ms = Math.round(performance.now() - reflexStart); result('REACTION: ' + ms + 'ms', ms < 280 ? 'Okay, that was actually quick. Don’t get excited; your brain still runs on trial mode.' : 'That reaction time is slower than a cat deciding whether to knock a glass off a table. 💀', 1); return } b.dataset.mode = 'wait'; b.textContent = 'WAIT FOR GREEN…'; b.classList.add('shake'); m.textContent = 'Do NOT click yet.'; reflexTimeout = setTimeout(() => { if ($('react')) { $('react').dataset.mode = 'ready'; $('react').textContent = 'CLICK NOW!'; $('react').style.background = 'linear-gradient(135deg,#23451b,#315b22)'; $('react').style.borderColor = '#c9ff62'; reflexStart = performance.now() } }, 1200 + Math.random() * 2500) }
+    function memoryGame() { seq = []; seqInput = []; seqStep = 0; for (let i = 0; i < 5; i++)seq.push(Math.floor(Math.random() * 4)); render(`<div class="kicker">SKILL TEST 02 // MEMORY</div><div class="gamebox">${gameHeader(1, 'COPY THE SEQUENCE.')}<p>Memorise the 5-symbol sequence, then repeat it in order. Let's see if your brain has storage.</p><div id="sequence" style="font-size:35px;letter-spacing:10px;margin:20px 0;color:var(--gold)">•••••</div><button class="btn" onclick="showSequence()">SHOW MY CHALLENGE</button><div class="choices" id="seqBtns" style="display:none"><button class="btn" onclick="seqTap(0)">🔵</button><button class="btn" onclick="seqTap(1)">🟣</button><button class="btn" onclick="seqTap(2)">🟡</button><button class="btn" onclick="seqTap(3)">🟢</button></div><p id="seqMsg" class="small"></p></div>`) }
+    function showSequence() { let icons = ['🔵', '🟣', '🟡', '🟢']; $('sequence').textContent = seq.map(x => icons[x]).join(' '); $('seqBtns').style.display = 'flex'; $('seqMsg').textContent = 'Now repeat it below. No screenshotting, professor.'; setTimeout(() => { if ($('sequence')) $('sequence').textContent = '? ? ? ? ?' }, 1800) }
+    function seqTap(n) { seqInput.push(n); let idx = seqInput.length - 1; if (seqInput[idx] !== seq[idx]) { result('MEMORY NOT FOUND', `You forgot the sequence before the end. Your brain has 2GB RAM and 1.9GB is occupied by nonsense.`, 2); return } if (seqInput.length === 5) result('MEMORY UNLOCKED', `You remembered all five. Rare footage of your brain functioning. Somebody archive this.`, 2); else $('seqMsg').textContent = `${seqInput.length}/5 correct. Keep going, don't fumble.` }
+    function whackGame() { whackScore = 0; whackTime = 12; render(`<div class="kicker">SKILL TEST 03 // TARGET PRACTICE</div><div class="gamebox">${gameHeader(2, 'CATCH THE NOOB.')}<p>Tap the 🥔 whenever it appears. You have 12 seconds. Don't let a potato outperform you.</p><div style="font-size:60px;margin:16px" id="target">🥔</div><div class="stat" id="whackStat">SCORE: 0 // TIME: 12</div><button class="btn pink" id="whack" onclick="whackTap()">START / TAP POTATO</button><p class="small">Every successful tap counts. Your dignity is not recoverable.</p></div>`) }
+    function whackTap() { if (!whackTimer) { whackTimer = setInterval(() => { whackTime--; if ($('whackStat')) $('whackStat').textContent = `SCORE: ${whackScore} // TIME: ${whackTime}`; if (whackTime <= 0) { clearInterval(whackTimer); whackTimer = null; result('POTATO REPORT', whackScore >= 12 ? `${whackScore} taps. Not bad. You have discovered one useful skill: tapping a potato.` : `Only ${whackScore} taps. The potato was stationary half the time. I'm concerned.`, 3) } }, 1000); $('whack').textContent = 'TAP THE POTATO!' } whackScore++; $('target').textContent = ['🥔', '🐈', '🥔', '🧠'][Math.random() * 4 | 0]; if ($('target').textContent === '🐈') $('target').textContent = '🥔'; $('whackStat').textContent = `SCORE: ${whackScore} // TIME: ${whackTime}` }
+    function typingGame() { let phrase = 'I AM THE CERTIFIED NOOB'; render(`<div class="kicker">SKILL TEST 04 // TYPING</div><div class="gamebox">${gameHeader(3, 'TYPE YOUR TITLE.')}<p>Type this sentence exactly. Fast fingers, no autocorrect rescue.</p><div class="panel" style="font-size:18px;color:var(--gold);letter-spacing:2px">${phrase}</div><input id="typeInput" placeholder="TYPE THE SENTENCE HERE" autocomplete="off" style="letter-spacing:1px"><p id="typeMsg" class="small">Timer starts when you type.</p><button class="btn" onclick="submitTyping()">SUBMIT YOUR FATE</button></div>`); $('typeInput').focus() }
+    function submitTyping() { let val = $('typeInput').value.trim().toUpperCase(); if (val === 'I AM THE CERTIFIED NOOB') result('IDENTITY CONFIRMED', `You typed your own title correctly. Character development? No, just accurate paperwork.`, 4); else { $('typeMsg').textContent = 'Incorrect. Even the sentence is disappointed. Try again.'; $('typeInput').classList.add('shake'); setTimeout(() => $('typeInput')?.classList.remove('shake'), 400) } }
+    function quizGame() { let qs = [{ q: 'What is the most powerful thing in this birthday panel?', a: ['Your ego', 'The password', 'The potato'], c: 2, roast: 'The potato wins. It has more substance.' }, { q: 'Who taught the younger one gaaliyan?', a: ['A very innocent person', 'Definitely not you', 'The family dictionary'], c: 0, roast: 'Correct. An innocent-looking menace. We remember.' }, { q: 'What is your official rank?', a: ['Legend', 'Pro max', 'Certified noob'], c: 2, roast: 'Finally, self-awareness. A historic moment.' }]; let q = qs[quizStep = 0]; renderQuiz(qs) }
+    let quizStep = 0, quizScore = 0;
+    function renderQuiz(qs) { let q = qs[quizStep]; window.quizQuestions = qs; render(`<div class="kicker">SKILL TEST 05 // FINAL EXAM</div><div class="gamebox">${gameHeader(4, 'THE COMMON SENSE EXAM.')}<div class="stat">QUESTION ${quizStep + 1} / 03</div><h3>${q.q}</h3><div class="choices">${q.a.map((a, i) => `<button class="btn" onclick="quizAnswer(${i})">${a}</button>`).join('')}</div></div>`) }
+    function quizAnswer(n) { let q = window.quizQuestions[quizStep]; if (n === q.c) quizScore++; let roast = n === q.c ? q.roast : 'Wrong answer. Your confidence is impressive; your accuracy is on vacation.'; if (quizStep < 2) { quizStep++; let q2 = window.quizQuestions[quizStep]; render(`<div class="kicker">EXAM FEEDBACK</div><div class="game-result">${roast}</div><button class="btn" onclick="renderQuiz(window.quizQuestions)">NEXT QUESTION →</button>`) } else result('FINAL SCORE: ' + quizScore + '/3', quizScore === 3 ? '3/3. You have temporarily beaten the allegations. This result will be reviewed.' : 'You scored ' + quizScore + '/3. The noob allegations remain fully active.', 5) }
+    function videoGate() { render(`<div class="kicker">FINAL STAGE // SECRET FILE</div><div style="font-size:62px">🔐</div><h1 class="title">ONE LAST<br><span class="accent">UNLOCK.</span></h1><p class="sub">You made it through the memories and the roastcade. Your reward is waiting. Don't get emotional. It's probably just a video.</p><button class="btn gold" onclick="videoReveal()">UNLOCK THE VIDEO 🎬</button>`) }
+    function videoReveal() {
+      burst(55); render(`<div class="kicker">SECRET VIDEO // ACCESS GRANTED</div><h1 class="title">HAPPY BIRTHDAY,<br><span class="accent">LEGEND.</span></h1><p class="sub">You made it. The final surprise is ready. Press play and enjoy.</p><div class="video-wrap"><video id="birthdayVideo" controls playsinline preload="auto" controlslist="nodownload" poster="" style="background:#03050a"><source src="./egg_reveal_video.mp4" type="video/mp4">Your browser does not support this video.</video></div><div class="badge">VIDEO FILE: EGG_REVEAL_VIDEO.MP4</div><p class="small" id="videoStatus" role="status">Loading video…</p><div class="row"><button class="btn gold" onclick="playBirthdayVideo()">PLAY VIDEO ▶</button><button class="btn ghost" onclick="password()">RESTART THE CHAOS ↻</button></div><p class="small">P.S. Still a noob. Happy birthday. 🤣</p>`);
+      const v = $('birthdayVideo'), status = $('videoStatus');
+      v.addEventListener('loadedmetadata', () => { status.textContent = 'VIDEO READY · ' + Math.round(v.duration) + ' seconds'; });
+      v.addEventListener('canplay', () => { status.textContent = 'Ready to play. Press PLAY VIDEO if playback did not start.'; });
+      v.addEventListener('error', () => { status.textContent = 'Video could not load. Keep index.html and egg_reveal_video.mp4 together in the same deployed folder, with the filename unchanged.'; });
+    }
+    function playBirthdayVideo() { const v = $('birthdayVideo'), s = $('videoStatus'); if (!v) return; v.play().then(() => { s.textContent = 'Playing…' }).catch(() => { s.textContent = 'Playback was blocked. Use the play control inside the video.'; }); }
+    startEffects(); password();
+    document.addEventListener('pointermove', e => { if (Math.random() > .88) { let s = document.createElement('i'); s.className = 'float'; s.textContent = '✦'; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.style.animationDuration = '.8s'; document.body.append(s); setTimeout(() => s.remove(), 900) } });
+  </script>
+</body>
+
+</html>
